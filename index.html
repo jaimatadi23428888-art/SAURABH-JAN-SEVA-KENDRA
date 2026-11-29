@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>सौरभ पांडे जन सेवा केंद्र | डिजिटल एवं लोन सहायता केंद्र</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            color: white;
+            padding: 25px 15px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        header p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        .top-bar {
+            background: #ff9800;
+            color: #000;
+            text-align: center;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 25px auto;
+            padding: 0 15px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            color: #0d47a1;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #1976d2;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .center-align {
+            text-align: center;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid #1976d2;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card h3 {
+            color: #0d47a1;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        .card ul {
+            list-style: none;
+            font-size: 14px;
+            color: #555;
+        }
+        .card ul li::before {
+            content: "✔ ";
+            color: #2e7d32;
+            font-weight: bold;
+        }
+        /* Loan Section */
+        .loan-section {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 6px solid #2e7d32;
+        }
+        .loan-badge {
+            background: #2e7d32;
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .loan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        .loan-box {
+            background: #f1f8e9;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #c5e1a5;
+        }
+        .loan-box h4 {
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+        .guideline-note {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #444;
+        }
+        /* Booking Form */
+        .form-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-whatsapp:hover {
+            background: #1ebe57;
+        }
+        /* Floating Call & WhatsApp */
+        .floating-btns {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+        .float-btn {
+            padding: 12px 18px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .call-btn { background: #0d47a1; }
+        .wa-btn { background: #25D366; }
+
+        footer {
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        📞 कॉल / WhatsApp: +91 9258396291 | 🕒 समय: सुबह 9:00 से शाम 8:00 बजे तक
+    </div>
+
+    <header>
+        <h1>सौरभ पांडे जन सेवा केंद्र</h1>
+        <p>ई-डिस्ट्रिक्ट सेवाएं • बैंकिंग पॉइंट • कंप्यूटर एजुकेशन सेंटर • लोन सहायता</p>
+        <p style="margin-top:5px; font-size:13px;">📍 पता: ग्राम लरामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Services Section -->
+        <div class="center-align">
+            <h2 class="section-title">हमारी प्रमुख सेवाएं</h2>
+        </div>
+
+        <div class="services-grid">
+            <div class="card">
+                <h3>📄 प्रमाण पत्र (e-District)</h3>
+                <ul>
+                    <li>आय प्रमाण पत्र (Income Certificate)</li>
+                    <li>जाति प्रमाण पत्र (Caste Certificate)</li>
+                    <li>निवास प्रमाण पत्र (Domicile Certificate)</li>
+                    <li>जन्म एवं मृत्यु प्रमाण पत्र</li>
+                    <li>खतौनी नकल एवं किसान रजिस्ट्री KYC</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🪪 पहचान एवं सरकारी कार्ड</h3>
+                <ul>
+                    <li>नया पैन कार्ड एवं सुधार (PAN Card)</li>
+                    <li>वोटर आईडी कार्ड (Voter ID)</li>
+                    <li>ड्राइविंग लाइसेंस (Driving Licence)</li>
+                    <li>राशन कार्ड आवेदन एवं संशोधन</li>
+                    <li>आयुष्मान भारत कार्ड व ई-श्रम कार्ड</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>🏦 बैंकिंग एवं ऑनलाइन सेवाएं</h3>
+                <ul>
+                    <li>आधार से पैसे निकालना व जमा करना (AEPS)</li>
+                    <li>मनी ट्रांसफर एवं मिनी स्टेटमेंट</li>
+                    <li>बिजली बिल, मोबाइल व DTH रिचार्ज</li>
+                    <li>रेलवे / बस टिकट एवं ऑनलाइन फॉर्म</li>
+                    <li>फोटो कॉपी, लेमिनेशन एवं पासपोर्ट फोटो</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>💻 कंप्यूटर एजुकेशन सेंटर</h3>
+                <ul>
+                    <li>बेसिक कंप्यूटर कोर्स (CCC / DCA)</li>
+                    <li>हिंदी और अंग्रेजी टाइपिंग प्रशिक्षण</li>
+                    <li>ऑनलाइन पोर्टल एवं डिजिटल साक्षरता</li>
+                    <li>छात्रों के लिए प्रैक्टिकल लैब सुविधा</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Loan Section -->
+        <div class="loan-section">
+            <span class="loan-badge">💰 कम ब्याज दर पर लोन सहायता (7% से 7.20% वार्षिक)</span>
+            <h2 style="color:#1b5e20; margin-bottom:10px;">लोन सेवाएं एवं बैंकिंग गाइडलाइन</h2>
+            <p>यदि आपको व्यक्तिगत कार्य, व्यापार बढ़ाने या घर के लिए लोन की आवश्यकता है, तो हमारे केंद्र के माध्यम से <strong>7.00% से 7.20% वार्षिक</strong> की न्यूनतम ब्याज दर पर बैंक/फाइनेंस पार्टनर के नियमों के अनुसार लोन सहायता उपलब्ध है।</p>
+
+            <div class="loan-grid">
+                <div class="loan-box">
+                    <h4>📌 लोन के प्रकार</h4>
+                    <ul style="margin-left:18px; font-size:14px;">
+                        <li>पर्सनल लोन (Personal Loan)</li>
+                        <li>बिजनेस / मुद्रा लोन (Business & MSME)</li>
+                        <li>होम लोन (Home Loan)</li>
+                        <li>कृषि एवं वाहन लोन</li>
+                    </ul>
+                </div>
+
+                <div class="loan-box">
+                    <h4>📋 आवश्यक दस्तावेज़ (KYC)</h4>
+                    <ul style="margin-left:18px; font-size:14px;">
+                        <li>आधार कार्ड और पैन कार्ड</li>
+                        <li>बैंक पासबुक (पिछले 6 महीने का स्टेटमेंट)</li>
+                        <li>आय प्रमाण पत्र / सैलरी स्लिप / ITR</li>
+                        <li>2 पासपोर्ट साइज फोटो व मोबाइल नंबर</li>
+                    </ul>
+                </div>
+
+                <div class="loan-box">
+                    <h4>⚙️ लोन लेने की प्रक्रिया (Procedure)</h4>
+                    <ol style="margin-left:18px; font-size:14px;">
+                        <li>नीचे दिए फॉर्म से अपनी जानकारी भेजें।</li>
+                        <li>दस्तावेज़ों और पात्रता (CIBIL) की जांच होगी।</li>
+                        <li>बैंक गाइडलाइन के अनुसार वेरिफिकेशन होगा।</li>
+                        <li>स्वीकृति के बाद राशि सीधे खाते में आएगी।</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="guideline-note">
+                <strong>महत्वपूर्ण गाइडलाइन नोट:</strong> लोन की स्वीकृति और अंतिम ब्याज दर (7% – 7.20%) आवेदक की आयु (21–60 वर्ष), सही KYC दस्तावेज़ों, सिबिल स्कोर (CIBIL Score) तथा संबंधित बैंक/RBI के नियमों के सत्यापन पर निर्भर करती है। लोन के नाम पर किसी भी अनजान व्यक्ति को एडवांस शुल्क न दें।
+            </div>
+        </div>
+
+        <!-- Online Request Form -->
+        <div class="center-align">
+            <h2 class="section-title">घर बैठे आवेदन / लोन पूछताछ करें</h2>
+        </div>
+
+        <div class="form-box">
+            <form onsubmit="sendToWhatsApp(event)">
+                <div class="form-group">
+                    <label>आपका पूरा नाम *</label>
+                    <input type="text" id="custName" placeholder="अपना नाम लिखें" required>
+                </div>
+                <div class="form-group">
+                    <label>मोबाइल नंबर *</label>
+                    <input type="tel" id="custPhone" placeholder="अपना 10 अंकों का मोबाइल नंबर लिखें" required>
+                </div>
+                <div class="form-group">
+                    <label>किस सेवा के लिए संपर्क करना है? *</label>
+                    <select id="serviceType" required>
+                        <option value="आय / जाति / निवास प्रमाण पत्र">आय / जाति / निवास प्रमाण पत्र</option>
+                        <option value="पैन कार्ड / वोटर ID / ड्राइविंग लाइसेंस">पैन कार्ड / वोटर ID / ड्राइविंग लाइसेंस</option>
+                        <option value="जन्म / मृत्यु प्रमाण पत्र">जन्म / मृत्यु प्रमाण पत्र</option>
+                        <option value="लोन सहायता (7% - 7.20% ब्याज दर)">लोन सहायता (7% - 7.20% ब्याज दर)</option>
+                        <option value="कंप्यूटर कोर्स एडमिशन">कंप्यूटर कोर्स एडमिशन</option>
+                        <option value="अन्य जन सेवा केंद्र कार्य">अन्य जन सेवा केंद्र कार्य</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>अतिरिक्त जानकारी (जैसे- लोन की राशि या पता)</label>
+                    <textarea id="custMsg" rows="3" placeholder="यहाँ लिखें..."></textarea>
+                </div>
+                <button type="submit" class="btn-whatsapp">
+                    📲 WhatsApp पर रिक्वेस्ट भेजें
+                </button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="floating-btns">
+        <a href="tel:+919258396291" class="float-btn call-btn">📞 कॉल करें</a>
+        <a href="https://wa.me/919258396291?text=नमस्ते%20सौरभ%20जी,%20मुझे%20जन%20सेवा%20केंद्र%20की%20सेवा/लोन%20के%20बारे%20में%20जानकारी%20चाहिए।" target="_blank" class="float-btn wa-btn">💬 WhatsApp</a>
+    </div>
+
+    <footer>
+        <p><strong>सौरभ पांडे जन सेवा केंद्र एवं कंप्यूटर एजुकेशन सेंटर</strong></p>
+        <p>पता: ग्राम लरामदा, पोस्ट ऑफिस बिचपुरी, आगरा | संपर्क: +91 9258396291</p>
+        <p style="margin-top:8px; font-size:12px; opacity:0.8;">© 2026 Saurabh Pandey Jan Seva Kendra. सर्वाधिकार सुरक्षित।</p>
+    </footer>
+
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+            var name = document.getElementById("custName").value;
+            var phone = document.getElementById("custPhone").value;
+            var service = document.getElementById("serviceType").value;
+            var msg = document.getElementById("custMsg").value;
+
+            var whatsappNumber = "919258396291";
+            var text = "नमस्ते सौरभ पांडे जन सेवा केंद्र,%0A%0A"
+                     + "*नाम:* " + encodeURIComponent(name) + "%0A"
+                     + "*मोबाइल:* " + encodeURIComponent(phone) + "%0A"
+                     + "*सेवा:* " + encodeURIComponent(service) + "%0A"
+                     + "*विवरण:* " + encodeURIComponent(msg);
+
+            var url = "https://wa.me/" + whatsappNumber + "?text=" + text;
+            window.open(url, "_blank");
+        }
+    </script>
+
+</body>
+</html>
