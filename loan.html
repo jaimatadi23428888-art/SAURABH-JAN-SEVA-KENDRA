@@ -49,6 +49,9 @@
             font-size: 13px;
             font-weight: bold;
         }
+        .back-link:hover {
+            background: rgba(255,255,255,0.3);
+        }
         .container {
             max-width: 950px;
             margin: 25px auto;
@@ -104,3 +107,239 @@
             padding: 5px 12px;
             border-radius: 16px;
             font-size: 13px;
+            font-weight: 600;
+        }
+        .fee-box {
+            background: #fff8e1;
+            border-left: 4px solid #ff9800;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 14px 0;
+            font-size: 14px;
+        }
+        .qr-area {
+            background: #f9fbe7;
+            border: 1px dashed #8bc34a;
+            border-radius: 10px;
+            padding: 16px;
+            margin: 14px 0;
+            text-align: center;
+        }
+        .qr-area img {
+            max-width: 220px;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 10px auto;
+            display: block;
+            border: 1px solid #ddd;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+        }
+        .form-group {
+            margin-bottom: 14px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .btn-submit {
+            background: #25D366;
+            color: #fff;
+            border: none;
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background: #1ebe57;
+        }
+        .note {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 12px;
+            font-size: 13px;
+            color: #444;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 18px 15px;
+            font-size: 14px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        📞 कॉल / WhatsApp: +91 9258396291 | 🕒 समय: सुबह 9:00 से शाम 8:00 बजे तक
+    </div>
+
+    <header>
+        <h1>लोन आवेदन पोर्टल — पर्सनल एवं अन्य लोन</h1>
+        <p>सौरभ पांडे जन सेवा केंद्र • ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
+        <a href="index.html" class="back-link">⬅ मुख्य पेज पर वापस जाएं</a>
+    </header>
+
+    <div class="container">
+
+        <div class="highlight-strip">
+            <div class="h-box">
+                <h3>₹5,000 – ₹1,00,000</h3>
+                <p>उपलब्ध लोन रेंज</p>
+            </div>
+            <div class="h-box">
+                <h3>7.00% – 7.20%</h3>
+                <p>वार्षिक ब्याज दर (नियमानुसार)</p>
+            </div>
+            <div class="h-box">
+                <h3>₹199</h3>
+                <p>आवेदन / प्रोसेसिंग शुल्क</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>1. लोन स्लैब एवं ₹199 आवेदन शुल्क विवरण</h2>
+            <p>आवश्यकता के अनुसार आप नीचे दिए गए स्लैब में से राशि चुन सकते हैं:</p>
+            <div class="slab-list">
+                <span class="slab-pill">₹5,000</span>
+                <span class="slab-pill">₹10,000</span>
+                <span class="slab-pill">₹20,000</span>
+                <span class="slab-pill">₹30,000</span>
+                <span class="slab-pill">₹50,000</span>
+                <span class="slab-pill">₹75,000</span>
+                <span class="slab-pill">₹1,00,000</span>
+            </div>
+
+            <div class="fee-box">
+                <strong>भुगतान निर्देश:</strong> आवेदन प्रक्रिया शुरू करने के लिए <strong>₹199</strong> का शुल्क PhonePe / किसी भी UPI ऐप से भुगतान करें। भुगतान के बाद मिलने वाला <strong>12 अंकों का UTR / Transaction नंबर</strong> नीचे फॉर्म में भरें।
+            </div>
+
+            <div class="qr-area">
+                <strong>PhonePe / UPI QR कोड द्वारा ₹199 भुगतान करें</strong>
+                <p style="font-size:13px; color:#555; margin-top:4px;">(यदि QR इमेज रिपॉजिटरी में <code>qr.png</code> नाम से अपलोड है तो नीचे दिखेगी)</p>
+                <img src="qr.png" alt="PhonePe Payment QR Code" onerror="this.style.display='none';">
+                <p style="font-size:13px; color:#333;">संपर्क / सहायता: <strong>+91 9258396291</strong></p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>2. लोन आवेदन फॉर्म भरें</h2>
+            <form onsubmit="submitLoanForm(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>आवेदक का पूरा नाम *</label>
+                        <input type="text" id="applicantName" placeholder="पूरा नाम लिखें" required>
+                    </div>
+                    <div class="form-group">
+                        <label>मोबाइल नंबर (WhatsApp) *</label>
+                        <input type="tel" id="applicantPhone" placeholder="10 अंकों का मोबाइल नंबर" required>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>लोन का प्रकार *</label>
+                        <select id="loanType" required>
+                            <option value="पर्सनल लोन (Personal Loan)">पर्सनल लोन (Personal Loan)</option>
+                            <option value="बिजनेस / मुद्रा लोन">बिजनेस / मुद्रा लोन</option>
+                            <option value="होम लोन">होम लोन</option>
+                            <option value="कृषि एवं वाहन लोन">कृषि एवं वाहन लोन</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>आवश्यक लोन राशि *</label>
+                        <select id="loanAmount" required>
+                            <option value="₹5,000">₹5,000</option>
+                            <option value="₹10,000">₹10,000</option>
+                            <option value="₹20,000">₹20,000</option>
+                            <option value="₹30,000">₹30,000</option>
+                            <option value="₹50,000">₹50,000</option>
+                            <option value="₹75,000">₹75,000</option>
+                            <option value="₹1,00,000">₹1,00,000</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>₹199 भुगतान का UTR / Transaction ID *</label>
+                        <input type="text" id="utrNumber" placeholder="UTR / Ref नंबर लिखें" required>
+                    </div>
+                    <div class="form-group">
+                        <label>पूरा पता (गाँव / पोस्ट / जिला) *</label>
+                        <input type="text" id="applicantAddress" placeholder="अपना पूरा पता लिखें" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>अतिरिक्त जानकारी (आय / कार्य का विवरण)</label>
+                    <textarea id="loanNotes" rows="3" placeholder="अपना कार्य या कोई अतिरिक्त जानकारी लिखें..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    📲 UTR सहित आवेदन WhatsApp पर भेजें
+                </button>
+            </form>
+
+            <div class="note">
+                <strong>नोट:</strong> लोन स्वीकृति, ब्याज दर और पात्रता संबंधित बैंक/फाइनेंस नियमों, दस्तावेज़ सत्यापन और CIBIL/क्रेडिट जांच पर निर्भर करती है।
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p><strong>सौरभ पांडे जन सेवा केंद्र एवं कंप्यूटर एजुकेशन सेंटर</strong></p>
+        <p>पता: ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा | संपर्क: +91 9258396291</p>
+        <p style="margin-top:6px; font-size:12px; opacity:0.85;">© 2026 Saurabh Pandey Jan Seva Kendra. सर्वाधिकार सुरक्षित।</p>
+    </footer>
+
+    <script>
+        function submitLoanForm(event) {
+            event.preventDefault();
+            var name = document.getElementById("applicantName").value;
+            var phone = document.getElementById("applicantPhone").value;
+            var type = document.getElementById("loanType").value;
+            var amount = document.getElementById("loanAmount").value;
+            var utr = document.getElementById("utrNumber").value;
+            var address = document.getElementById("applicantAddress").value;
+            var notes = document.getElementById("loanNotes").value;
+
+            var whatsappNumber = "919258396291";
+            var text = "नमस्ते सौरभ पांडे जन सेवा केंद्र (लोन आवेदन),%0A%0A"
+                     + "*नाम:* " + encodeURIComponent(name) + "%0A"
+                     + "*मोबाइल:* " + encodeURIComponent(phone) + "%0A"
+                     + "*लोन प्रकार:* " + encodeURIComponent(type) + "%0A"
+                     + "*राशि:* " + encodeURIComponent(amount) + "%0A"
+                     + "*₹199 शुल्क UTR:* " + encodeURIComponent(utr) + "%0A"
+                     + "*पता:* " + encodeURIComponent(address) + "%0A"
+                     + "*अतिरिक्त विवरण:* " + encodeURIComponent(notes);
+
+            window.open("https://wa.me/" + whatsappNumber + "?text=" + text, "_blank");
+        }
+    </script>
+
+</body>
+</html>
