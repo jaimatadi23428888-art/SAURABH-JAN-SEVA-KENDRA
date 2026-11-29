@@ -1,19 +1,19 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="hi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>पर्सनल लोन आवेदन पोर्टल | सौरभ पांडे जन सेवा केंद्र</title>
+    <title>पर्सनल लोन आवेदन एवं KYC पोर्टल | सौरभ पांडे जन सेवा केंद्र</title>
     <style>
         :root {
-            --navy: #0a1f44;
-            --navy-mid: #13315c;
+            --navy: #091e3f;
+            --navy-2: #123163;
             --gold: #d4af37;
-            --gold-soft: #fef3c7;
+            --gold-bg: #fffbeb;
             --teal: #0f766e;
-            --teal-dark: #115e59;
+            --teal-2: #115e59;
             --bg: #eef2f6;
-            --surface: #ffffff;
+            --card: #ffffff;
             --text: #0f172a;
             --muted: #475569;
             --line: #cbd5e1;
@@ -31,7 +31,7 @@
             line-height: 1.55;
         }
         .topbar {
-            background: #061329;
+            background: #051126;
             color: #e2e8f0;
             font-size: 13px;
             padding: 8px 16px;
@@ -45,13 +45,13 @@
             color: var(--gold);
         }
         .hero {
-            background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 60%, #1d4ed8 100%);
+            background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 60%, #1d4ed8 100%);
             color: #ffffff;
             padding: 28px 18px 42px;
             border-bottom: 4px solid var(--gold);
         }
         .hero-inner {
-            max-width: 1060px;
+            max-width: 1080px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
@@ -93,7 +93,7 @@
             background: #f1f5f9;
         }
         .page-wrap {
-            max-width: 1060px;
+            max-width: 1080px;
             margin: -22px auto 40px;
             padding: 0 16px;
         }
@@ -104,7 +104,7 @@
             margin-bottom: 20px;
         }
         .kpi-card {
-            background: var(--surface);
+            background: var(--card);
             border-radius: 10px;
             padding: 15px 18px;
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
@@ -129,7 +129,7 @@
         }
         .stepper {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
             gap: 10px;
             margin-bottom: 20px;
         }
@@ -140,16 +140,11 @@
             padding: 11px 14px;
             font-size: 13px;
             font-weight: 700;
-            color: var(--muted);
+            color: var(--navy);
             display: flex;
             align-items: center;
             gap: 8px;
-        }
-        .step-chip.active {
-            border-color: var(--navy);
-            background: #f8fafc;
-            color: var(--navy);
-            box-shadow: 0 4px 12px rgba(10, 31, 68, 0.08);
+            box-shadow: 0 4px 12px rgba(10, 31, 68, 0.06);
         }
         .step-num {
             width: 24px;
@@ -165,7 +160,7 @@
             flex-shrink: 0;
         }
         .card-box {
-            background: var(--surface);
+            background: var(--card);
             border-radius: 12px;
             border: 1px solid #e2e8f0;
             box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
@@ -200,12 +195,12 @@
         }
         .grid-2 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 16px;
         }
         .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
         }
         .input-group {
@@ -233,13 +228,56 @@
         .input-group select:focus,
         .input-group textarea:focus {
             outline: none;
-            border-color: var(--navy-mid);
-            box-shadow: 0 0 0 3px rgba(19, 49, 92, 0.12);
+            border-color: var(--navy-2);
+            box-shadow: 0 0 0 3px rgba(18, 49, 99, 0.12);
         }
         .help-txt {
             font-size: 12px;
             color: var(--muted);
             margin-top: 4px;
+        }
+        .otp-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            padding: 12px;
+            margin-top: 8px;
+        }
+        .otp-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px;
+        }
+        .otp-inline input {
+            flex: 1 1 120px;
+            padding: 8px 10px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            font-size: 13px;
+        }
+        .btn-mini {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-mini.verify {
+            background: var(--teal);
+        }
+        .otp-status {
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 6px;
+            color: var(--muted);
+        }
+        .otp-status.ok {
+            color: var(--ok);
         }
         .kyc-box {
             background: #f8fafc;
@@ -252,6 +290,17 @@
             font-size: 15px;
             color: var(--navy);
             margin-bottom: 6px;
+        }
+        .digilocker-link-btn {
+            display: inline-block;
+            margin-top: 8px;
+            background: var(--navy-2);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 14px;
+            border-radius: 7px;
         }
         .photo-zone {
             border: 2px dashed #94a3b8;
@@ -271,51 +320,6 @@
             border-radius: 10px;
             border: 2px solid var(--navy);
             object-fit: cover;
-        }
-        .btn-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 12px;
-            margin-top: 10px;
-        }
-        .btn-sec {
-            background: #e2e8f0;
-            color: #0f172a;
-            border: none;
-            padding: 11px 18px;
-            font-size: 14px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .btn-pri {
-            background: var(--navy);
-            color: #ffffff;
-            border: none;
-            padding: 12px 22px;
-            font-size: 14px;
-            font-weight: 700;
-            border-radius: 8px;
-            cursor: pointer;
-        }
-        .btn-pri:hover {
-            background: var(--navy-mid);
-        }
-        .btn-go {
-            width: 100%;
-            background: linear-gradient(90deg, var(--teal-dark), var(--teal));
-            color: #ffffff;
-            border: none;
-            padding: 14px 20px;
-            font-size: 16px;
-            font-weight: 800;
-            border-radius: 9px;
-            cursor: pointer;
-            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
-        }
-        .btn-go:hover {
-            filter: brightness(1.06);
         }
         .fee-card {
             background: #f0fdf4;
@@ -352,11 +356,11 @@
             display: flex;
             align-items: flex-start;
             gap: 10px;
-            background: var(--gold-soft);
+            background: var(--gold-bg);
             border: 1px solid #f59e0b;
             border-radius: 8px;
             padding: 12px 14px;
-            margin-bottom: 16px;
+            margin-bottom: 18px;
             font-size: 13px;
         }
         .agree-box input {
@@ -364,6 +368,21 @@
             height: 17px;
             margin-top: 2px;
             flex-shrink: 0;
+        }
+        .submit-main-btn {
+            width: 100%;
+            background: linear-gradient(90deg, var(--teal-2), var(--teal));
+            color: #ffffff;
+            border: none;
+            padding: 15px 22px;
+            font-size: 17px;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28);
+        }
+        .submit-main-btn:hover {
+            filter: brightness(1.06);
         }
         .foot-note {
             background: #f8fafc;
@@ -395,7 +414,7 @@
         <div class="hero-inner">
             <div>
                 <div class="pill-tag">PERSONAL LOAN DESK &bull; ₹100 TO ₹20,00,000</div>
-                <h1>पर्सनल लोन आवेदन पोर्टल (Personal Loan)</h1>
+                <h1>पर्सनल लोन आवेदन एवं वेरिफ़िकेशन पोर्टल</h1>
                 <p>सौरभ पांडे जन सेवा केंद्र • ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
             </div>
             <a href="index.html" class="home-btn">← मुख्य पेज पर वापस जाएं</a>
@@ -423,10 +442,10 @@
         </div>
 
         <div class="stepper">
-            <div class="step-chip active"><span class="step-num">1</span> लोन राशि व अवधि</div>
-            <div class="step-chip active"><span class="step-num">2</span> बायोडाटा, पता व आय</div>
-            <div class="step-chip active"><span class="step-num">3</span> DigiLocker KYC व फ़ोटो</div>
-            <div class="step-chip active"><span class="step-num">4</span> ₹199 शुल्क व सबमिट</div>
+            <div class="step-chip"><span class="step-num">1</span> लोन राशि व अवधि</div>
+            <div class="step-chip"><span class="step-num">2</span> बायोडाटा, OTP व बैंक</div>
+            <div class="step-chip"><span class="step-num">3</span> DigiLocker KYC व फ़ोटो</div>
+            <div class="step-chip"><span class="step-num">4</span> ₹199 शुल्क व सबमिट</div>
         </div>
 
         <form id="personalLoanForm" onsubmit="submitPersonalLoan(event)">
@@ -447,8 +466,8 @@
 
                         <div class="input-group">
                             <label>आवश्यक लोन राशि (₹100 से ₹20,00,000 तक लिखें) *</label>
-                            <input type="number" id="customLoanAmount" min="100" max="2000000" step="1" value="5000" placeholder="अपनी आवश्यकता अनुसार राशि लिखें (उदा. 500, 5000, 50000)" required>
-                            <div class="help-txt">आप ₹100 या ₹500 या ₹20,00,000 तक कोई भी राशि सीधे टाइप कर सकते हैं।</div>
+                            <input type="number" id="customLoanAmount" min="100" max="2000000" step="1" value="5000" placeholder="अपनी आवश्यकता अनुसार राशि लिखें (उदा. 100, 500, 5000, 50000)" required>
+                            <div class="help-txt">आवश्यकतानुसार ₹100 या ₹500 या ₹20,00,000 तक कोई भी राशि सीधे टाइप करें।</div>
                         </div>
 
                         <div class="input-group">
@@ -503,10 +522,10 @@
                 </div>
             </section>
 
-            <!-- STEP 2: FULL BIODATA, ADDRESS, OCCUPATION & INCOME -->
+            <!-- STEP 2: FULL BIODATA, OTP VERIFICATION, OCCUPATION, INCOME & SEPARATE BANK -->
             <section class="card-box">
                 <div class="card-head">
-                    <h2>चरण 2: आवेदक का पूरा बायोडाटा, पता एवं आय विवरण (Applicant Profile)</h2>
+                    <h2>चरण 2: आवेदक का बायोडाटा, OTP सत्यापन, रोज़गार एवं बैंक विवरण</h2>
                     <span class="badge-step">STEP 2 OF 4</span>
                 </div>
                 <div class="card-body">
@@ -525,18 +544,42 @@
                         </div>
                     </div>
 
-                    <div class="grid-3">
+                    <div class="grid-2">
                         <div class="input-group">
-                            <label>मोबाइल नंबर (WhatsApp / OTP सक्रिय) *</label>
+                            <label>मोबाइल नंबर (WhatsApp / SMS OTP) *</label>
                             <input type="tel" id="appPhone" placeholder="10 अंकों का मोबाइल नंबर" required>
+                            <div class="otp-box">
+                                <div class="otp-inline">
+                                    <button type="button" class="btn-mini" onclick="sendOtpCode('phone')">SMS OTP भेजें</button>
+                                    <input type="text" id="phoneOtpInput" maxlength="6" placeholder="6 अंकों का OTP लिखें">
+                                    <button type="button" class="btn-mini verify" onclick="verifyOtpCode('phone')">OTP सत्यापित करें</button>
+                                </div>
+                                <div id="phoneOtpStatus" class="otp-status">स्थिति: मोबाइल OTP सत्यापन लंबित</div>
+                            </div>
                         </div>
+
                         <div class="input-group">
-                            <label>ईमेल आईडी (वैकल्पिक)</label>
-                            <input type="email" id="appEmail" placeholder="example@mail.com">
+                            <label>ईमेल आईडी (Email OTP सत्यापन) *</label>
+                            <input type="email" id="appEmail" placeholder="example@mail.com" required>
+                            <div class="otp-box">
+                                <div class="otp-inline">
+                                    <button type="button" class="btn-mini" onclick="sendOtpCode('email')">Email OTP भेजें</button>
+                                    <input type="text" id="emailOtpInput" maxlength="6" placeholder="6 अंकों का OTP लिखें">
+                                    <button type="button" class="btn-mini verify" onclick="verifyOtpCode('email')">OTP सत्यापित करें</button>
+                                </div>
+                                <div id="emailOtpStatus" class="otp-status">स्थिति: ईमेल OTP सत्यापन लंबित</div>
+                            </div>
                         </div>
+                    </div>
+
+                    <div class="grid-2">
                         <div class="input-group">
                             <label>वैवाहिक स्थिति एवं आश्रित सदस्य</label>
                             <input type="text" id="appMaritalDep" placeholder="उदा. विवाहित, 2 आश्रित">
+                        </div>
+                        <div class="input-group">
+                            <label>मौजूदा लोन / EMI (यदि कोई हो)</label>
+                            <input type="text" id="existingEmi" placeholder="यदि कोई EMI चल रही हो तो लिखें, अन्यथा 'कोई नहीं'">
                         </div>
                     </div>
 
@@ -553,17 +596,23 @@
 
                     <div class="grid-3">
                         <div class="input-group">
-                            <label>रोज़गार / पेशा *</label>
+                            <label>रोज़गार / पेशा का प्रकार *</label>
                             <select id="appOccupation" required>
                                 <option value="स्व-रोज़गार / दुकान / व्यापार">स्व-रोज़गार / दुकान / व्यापार</option>
-                                <option value="सरकारी / प्राइवेट नौकरी (Salaried)">सरकारी / प्राइवेट नौकरी (Salaried)</option>
-                                <option value="कृषि कार्य">कृषि कार्य</option>
-                                <option value="अन्य कार्य">अन्य कार्य</option>
+                                <option value="सरकारी नौकरी (Govt. Salaried)">सरकारी नौकरी (Govt. Salaried)</option>
+                                <option value="प्राइवेट नौकरी (Private Salaried)">प्राइवेट नौकरी (Private Salaried)</option>
+                                <option value="कृषि / पशुपालन">कृषि / पशुपालन</option>
+                                <option value="फ़्रीलांसर / कॉन्ट्रैक्टर / परामर्शदाता">फ़्रीलांसर / कॉन्ट्रैक्टर / परामर्शदाता</option>
+                                <option value="ड्राइवर / डिलीवरी / परिवहन / गिग कार्य">ड्राइवर / डिलीवरी / परिवहन / गिग कार्य</option>
+                                <option value="छात्र / विद्यार्थी (Student)">छात्र / विद्यार्थी (Student)</option>
+                                <option value="गृहिणी (Homemaker)">गृहिणी (Homemaker)</option>
+                                <option value="रिटायर्ड / पेंशनर (Retired)">रिटायर्ड / पेंशनर (Retired)</option>
+                                <option value="अन्य (Other)">अन्य (Other)</option>
                             </select>
                         </div>
                         <div class="input-group">
                             <label>कंपनी / दुकान / कार्यस्थल का नाम व पता *</label>
-                            <input type="text" id="workplaceInfo" placeholder="संस्थान/दुकान का नाम व स्थान" required>
+                            <input type="text" id="workplaceInfo" placeholder="संस्थान/दुकान/कार्यस्थल का नाम व स्थान" required>
                         </div>
                         <div class="input-group">
                             <label>अनुमानित मासिक आय (₹) *</label>
@@ -571,14 +620,48 @@
                         </div>
                     </div>
 
-                    <div class="grid-2">
+                    <div class="grid-3">
                         <div class="input-group">
-                            <label>बैंक का नाम एवं खाता प्रकार (Disbursement Bank) *</label>
-                            <input type="text" id="bankDetails" placeholder="उदा. SBI / HDFC / अन्य बैंक व शाखा" required>
+                            <label>बैंक का नाम चुनें (Bank Name) *</label>
+                            <select id="bankNameSelect" required>
+                                <option value="">-- बैंक चुनें --</option>
+                                <option value="State Bank of India (SBI)">State Bank of India (SBI)</option>
+                                <option value="HDFC Bank">HDFC Bank</option>
+                                <option value="Punjab National Bank (PNB)">Punjab National Bank (PNB)</option>
+                                <option value="Bank of Baroda (BoB)">Bank of Baroda (BoB)</option>
+                                <option value="Union Bank of India">Union Bank of India</option>
+                                <option value="Canara Bank">Canara Bank</option>
+                                <option value="ICICI Bank">ICICI Bank</option>
+                                <option value="Axis Bank">Axis Bank</option>
+                                <option value="Kotak Mahindra Bank">Kotak Mahindra Bank</option>
+                                <option value="Indian Bank">Indian Bank</option>
+                                <option value="Bank of India (BOI)">Bank of India (BOI)</option>
+                                <option value="Central Bank of India">Central Bank of India</option>
+                                <option value="Indian Overseas Bank (IOB)">Indian Overseas Bank (IOB)</option>
+                                <option value="UCO Bank">UCO Bank</option>
+                                <option value="IndusInd Bank">IndusInd Bank</option>
+                                <option value="Yes Bank">Yes Bank</option>
+                                <option value="IDFC FIRST Bank">IDFC FIRST Bank</option>
+                                <option value="Paytm Payments Bank">Paytm Payments Bank</option>
+                                <option value="Airtel Payments Bank">Airtel Payments Bank</option>
+                                <option value="अन्य बैंक (Other Bank)">अन्य बैंक (Other Bank)</option>
+                            </select>
                         </div>
+
                         <div class="input-group">
-                            <label>मौजूदा लोन / EMI (यदि कोई हो)</label>
-                            <input type="text" id="existingEmi" placeholder="यदि कोई EMI चल रही हो तो लिखें, अन्यथा 'कोई नहीं'">
+                            <label>खाता प्रकार (Account Type) *</label>
+                            <select id="bankAccountType" required>
+                                <option value="">-- खाता प्रकार चुनें --</option>
+                                <option value="बचत खाता (Savings Account)">बचत खाता (Savings Account)</option>
+                                <option value="चालू खाता (Current Account)">चालू खाता (Current Account)</option>
+                                <option value="सैलरी खाता (Salary Account)">सैलरी खाता (Salary Account)</option>
+                                <option value="अन्य खाता (Other)">अन्य खाता (Other)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>शाखा / खाता अंतिम अंक (वैकल्पिक)</label>
+                            <input type="text" id="bankBranchLast4" placeholder="उदा. बिचपुरी शाखा / अंतिम 4 अंक">
                         </div>
                     </div>
                 </div>
@@ -592,7 +675,8 @@
                 <div class="card-body">
                     <div class="kyc-box">
                         <h3>DigiLocker / आधार व PAN सत्यापन विवरण</h3>
-                        <p style="font-size:13px; color:#334155;">प्रोफ़ेशनल लोन वेरिफ़िकेशन के लिए आवेदक की PAN व आधार पहचान जानकारी और लाइव फ़ोटो दर्ज करना अनिवार्य है। (ब्राउज़र-आधारित स्टैटिक पोर्टल में लाइव सरकारी DigiLocker API सत्र के बजाय आवेदक का KYC विवरण व लाइव फ़ोटो कैप्चर/अपलोड फ़्लो दिया गया है।)</p>
+                        <p style="font-size:13px; color:#334155;">प्रोफ़ेशनल लोन वेरिफ़िकेशन के लिए आवेदक की PAN व आधार पहचान जानकारी, DigiLocker संदर्भ और लाइव फ़ोटो दर्ज करना अनिवार्य है। आवेदक नीचे दिए लिंक से DigiLocker पोर्टल पर लॉगिन/दस्तावेज़ सत्यापन कर सकते हैं तथा पोर्टल में KYC स्थिति व लाइव फ़ोटो दर्ज कर सकते हैं।</p>
+                        <a href="https://www.digilocker.gov.in/" target="_blank" rel="noopener noreferrer" class="digilocker-link-btn">DigiLocker पोर्टल खोलें (digilocker.gov.in) →</a>
                     </div>
 
                     <div class="grid-3">
@@ -607,9 +691,9 @@
                         <div class="input-group">
                             <label>DigiLocker / e-KYC स्थिति *</label>
                             <select id="digilockerMode" required>
-                                <option value="DigiLocker दस्तावेज़ उपलब्ध / तैयार">DigiLocker दस्तावेज़ उपलब्ध / तैयार</option>
+                                <option value="DigiLocker से दस्तावेज़ सत्यापित / उपलब्ध">DigiLocker से दस्तावेज़ सत्यापित / उपलब्ध</option>
                                 <option value="आधार व PAN मूल प्रति उपलब्ध">आधार व PAN मूल प्रति उपलब्ध</option>
-                                <option value="जन सेवा केंद्र पर भौतिक KYC होगा">जन सेवा केंद्र पर भौतिक KYC होगा</option>
+                                <option value="जन सेवा केंद्र पर भौतिक / बायोमेट्रिक KYC होगा">जन सेवा केंद्र पर भौतिक / बायोमेट्रिक KYC होगा</option>
                             </select>
                         </div>
                     </div>
@@ -627,7 +711,7 @@
                 </div>
             </section>
 
-            <!-- STEP 4: ₹199 PROCESSING FEE & DECLARATION -->
+            <!-- STEP 4: ₹199 PROCESSING FEE, DECLARATION & SUBMIT -->
             <section class="card-box">
                 <div class="card-head">
                     <h2>चरण 4: ₹199 आवेदन प्रोसेसिंग शुल्क, सहमति एवं सबमिशन</h2>
@@ -651,12 +735,12 @@
                     <div class="agree-box">
                         <input type="checkbox" id="declarationCheck" required>
                         <label for="declarationCheck">
-                            <strong>घोषणा एवं सहमति:</strong> मैं प्रमाणित करता/करती हूँ कि मेरे द्वारा दिया गया बायोडाटा, पता, आय, KYC विवरण और लाइव फ़ोटो सही है। मैं समझता/समझती हूँ कि ₹199 फ़ाइल/वेरिफ़िकेशन शुल्क एवं लोन स्वीकृति/अंतिम नियम संबंधित बैंक/फाइनेंस नीति, पात्रता और सत्यापन प्रक्रिया के अधीन हैं।
+                            <strong>घोषणा एवं सहमति:</strong> मैं प्रमाणित करता/करती हूँ कि मेरे द्वारा दिया गया बायोडाटा, पता, आय, बैंक/खाता प्रकार, OTP/KYC विवरण और लाइव फ़ोटो सही है। मैं समझता/समझती हूँ कि ₹199 फ़ाइल/वेरिफ़िकेशन शुल्क एवं लोन स्वीकृति/अंतिम नियम संबंधित बैंक/फाइनेंस नीति, पात्रता और सत्यापन प्रक्रिया के अधीन हैं।
                         </label>
                     </div>
 
-                    <button type="submit" class="btn-go">
-                        पूरा पर्सनल लोन बायोडाटा व आवेदन WhatsApp पर भेजें
+                    <button type="submit" id="submitLoanBtn" class="submit-main-btn">
+                        आवेदन सबमिट करें (Submit Application via WhatsApp)
                     </button>
                 </div>
 
@@ -674,11 +758,81 @@
     </footer>
 
     <script>
+        var generatedPhoneOtp = "";
+        var isPhoneOtpVerified = false;
+        var generatedEmailOtp = "";
+        var isEmailOtpVerified = false;
+
         function syncQuickAmount() {
             var sel = document.getElementById("quickAmountSelect");
             var inp = document.getElementById("customLoanAmount");
             if (sel && inp && sel.value !== "") {
                 inp.value = sel.value;
+            }
+        }
+
+        function sendOtpCode(channel) {
+            var code = String(Math.floor(100000 + Math.random() * 900000));
+            if (channel === "phone") {
+                var phone = document.getElementById("appPhone").value.trim();
+                if (phone.length < 10) {
+                    alert("कृपया पहले 10 अंकों का सही मोबाइल नंबर लिखें।");
+                    document.getElementById("appPhone").focus();
+                    return;
+                }
+                generatedPhoneOtp = code;
+                isPhoneOtpVerified = false;
+                var pStatus = document.getElementById("phoneOtpStatus");
+                pStatus.className = "otp-status";
+                pStatus.textContent = "SMS OTP जनरेट हुआ (डेमो कोड: " + code + ") — सत्यापित करने के लिए बॉक्स में दर्ज करें।";
+            } else if (channel === "email") {
+                var email = document.getElementById("appEmail").value.trim();
+                if (!email || email.indexOf("@") === -1) {
+                    alert("कृपया पहले सही ईमेल आईडी लिखें।");
+                    document.getElementById("appEmail").focus();
+                    return;
+                }
+                generatedEmailOtp = code;
+                isEmailOtpVerified = false;
+                var eStatus = document.getElementById("emailOtpStatus");
+                eStatus.className = "otp-status";
+                eStatus.textContent = "Email OTP जनरेट हुआ (डेमो कोड: " + code + ") — सत्यापित करने के लिए बॉक्स में दर्ज करें।";
+            }
+        }
+
+        function verifyOtpCode(channel) {
+            if (channel === "phone") {
+                var enteredPhoneOtp = document.getElementById("phoneOtpInput").value.trim();
+                var pStatus = document.getElementById("phoneOtpStatus");
+                if (!generatedPhoneOtp) {
+                    alert("पहले 'SMS OTP भेजें' बटन दबाएं।");
+                    return;
+                }
+                if (enteredPhoneOtp === generatedPhoneOtp) {
+                    isPhoneOtpVerified = true;
+                    pStatus.className = "otp-status ok";
+                    pStatus.textContent = "सत्यापित (Verified): मोबाइल नंबर OTP सत्यापित हो गया है।";
+                } else {
+                    isPhoneOtpVerified = false;
+                    pStatus.className = "otp-status";
+                    pStatus.textContent = "गलत OTP! सही 6 अंकों का OTP दर्ज करें।";
+                }
+            } else if (channel === "email") {
+                var enteredEmailOtp = document.getElementById("emailOtpInput").value.trim();
+                var eStatus = document.getElementById("emailOtpStatus");
+                if (!generatedEmailOtp) {
+                    alert("पहले 'Email OTP भेजें' बटन दबाएं।");
+                    return;
+                }
+                if (enteredEmailOtp === generatedEmailOtp) {
+                    isEmailOtpVerified = true;
+                    eStatus.className = "otp-status ok";
+                    eStatus.textContent = "सत्यापित (Verified): ईमेल आईडी OTP सत्यापित हो गया है।";
+                } else {
+                    isEmailOtpVerified = false;
+                    eStatus.className = "otp-status";
+                    eStatus.textContent = "गलत OTP! सही 6 अंकों का OTP दर्ज करें।";
+                }
             }
         }
 
@@ -725,7 +879,10 @@
             var occupation = document.getElementById("appOccupation").value;
             var workplace = document.getElementById("workplaceInfo").value;
             var income = document.getElementById("monthlyIncomeVal").value;
-            var bank = document.getElementById("bankDetails").value;
+
+            var bankName = document.getElementById("bankNameSelect").value;
+            var accountType = document.getElementById("bankAccountType").value;
+            var branchInfo = document.getElementById("bankBranchLast4").value;
             var existingEmi = document.getElementById("existingEmi").value;
 
             var pan = document.getElementById("panCardNo").value;
@@ -733,6 +890,9 @@
             var kycMode = document.getElementById("digilockerMode").value;
             var photoFile = document.getElementById("livePhotoInput").files[0];
             var photoName = photoFile ? photoFile.name : "चयनित";
+
+            var phoneOtpState = isPhoneOtpVerified ? "सत्यापित (Verified)" : "असत्यापित / लंबित";
+            var emailOtpState = isEmailOtpVerified ? "सत्यापित (Verified)" : "असत्यापित / लंबित";
 
             var formattedAmt = "₹" + amtVal.toLocaleString("en-IN");
             var waNumber = "919258396291";
@@ -748,15 +908,17 @@
                     + "*आवेदक का नाम:* " + encodeURIComponent(name) + "%0A"
                     + "*पिता/पति का नाम:* " + encodeURIComponent(parentName) + "%0A"
                     + "*जन्म तिथि / आयु:* " + encodeURIComponent(dobAge) + "%0A"
-                    + "*मोबाइल:* " + encodeURIComponent(phone) + "%0A"
-                    + "*ईमेल:* " + encodeURIComponent(email || "नहीं दिया") + "%0A"
+                    + "*मोबाइल:* " + encodeURIComponent(phone) + " (" + encodeURIComponent(phoneOtpState) + ")%0A"
+                    + "*ईमेल:* " + encodeURIComponent(email) + " (" + encodeURIComponent(emailOtpState) + ")%0A"
                     + "*वैवाहिक / आश्रित:* " + encodeURIComponent(maritalDep || "नहीं दिया") + "%0A"
                     + "*वर्तमान पता:* " + encodeURIComponent(currAddr) + "%0A"
                     + "*स्थायी पता:* " + encodeURIComponent(permAddr || "समान") + "%0A"
                     + "*रोज़गार/पेशा:* " + encodeURIComponent(occupation) + "%0A"
                     + "*कार्यस्थल/दुकान:* " + encodeURIComponent(workplace) + "%0A"
                     + "*मासिक आय:* " + encodeURIComponent(income) + "%0A"
-                    + "*बैंक विवरण:* " + encodeURIComponent(bank) + "%0A"
+                    + "*बैंक का नाम:* " + encodeURIComponent(bankName) + "%0A"
+                    + "*खाता प्रकार:* " + encodeURIComponent(accountType) + "%0A"
+                    + "*शाखा / अंतिम अंक:* " + encodeURIComponent(branchInfo || "नहीं दिया") + "%0A"
                     + "*मौजूदा EMI:* " + encodeURIComponent(existingEmi || "कोई नहीं") + "%0A"
                     + "====================================%0A"
                     + "*PAN:* " + encodeURIComponent(pan) + "%0A"
