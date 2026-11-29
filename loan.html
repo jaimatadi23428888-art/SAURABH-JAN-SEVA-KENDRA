@@ -3,341 +3,770 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>लोन आवेदन पोर्टल | सौरभ पांडे जन सेवा केंद्र</title>
+    <title>पर्सनल लोन आवेदन पोर्टल | सौरभ पांडे जन सेवा केंद्र</title>
     <style>
+        :root {
+            --navy: #0a1f44;
+            --navy-mid: #13315c;
+            --gold: #d4af37;
+            --gold-soft: #fef3c7;
+            --teal: #0f766e;
+            --teal-dark: #115e59;
+            --bg: #eef2f6;
+            --surface: #ffffff;
+            --text: #0f172a;
+            --muted: #475569;
+            --line: #cbd5e1;
+            --ok: #15803d;
+        }
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background-color: #f2f6f4;
-            color: #222;
-            line-height: 1.6;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
         }
-        .top-bar {
-            background: #ff9800;
-            color: #000;
-            text-align: center;
-            padding: 8px;
-            font-weight: bold;
-            font-size: 14px;
-        }
-        header {
-            background: linear-gradient(135deg, #1b5e20, #2e7d32);
-            color: white;
-            padding: 24px 15px;
-            text-align: center;
-        }
-        header h1 {
-            font-size: 26px;
-            margin-bottom: 6px;
-        }
-        header p {
-            font-size: 14px;
-            opacity: 0.95;
-        }
-        .back-link {
-            display: inline-block;
-            margin-top: 10px;
-            background: rgba(255,255,255,0.18);
-            color: #fff;
-            text-decoration: none;
-            padding: 6px 14px;
-            border-radius: 20px;
+        .topbar {
+            background: #061329;
+            color: #e2e8f0;
             font-size: 13px;
-            font-weight: bold;
-        }
-        .back-link:hover {
-            background: rgba(255,255,255,0.3);
-        }
-        .container {
-            max-width: 950px;
-            margin: 25px auto;
-            padding: 0 15px;
-        }
-        .highlight-strip {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-        .h-box {
-            background: #fff;
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
-            border-bottom: 4px solid #2e7d32;
-        }
-        .h-box h3 {
-            color: #1b5e20;
-            font-size: 20px;
-            margin-bottom: 4px;
-        }
-        .h-box p {
-            font-size: 13px;
-            color: #555;
-        }
-        .card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 22px;
-            margin-bottom: 25px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
-        }
-        .card h2 {
-            color: #1b5e20;
-            font-size: 20px;
-            margin-bottom: 12px;
-            border-bottom: 2px solid #e0e0e0;
-            padding-bottom: 6px;
-        }
-        .slab-list {
+            padding: 8px 16px;
             display: flex;
             flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
             gap: 8px;
-            margin: 10px 0 14px;
         }
-        .slab-pill {
-            background: #e8f5e9;
-            color: #1b5e20;
-            border: 1px solid #a5d6a7;
-            padding: 5px 12px;
-            border-radius: 16px;
-            font-size: 13px;
-            font-weight: 600;
+        .topbar strong {
+            color: var(--gold);
         }
-        .fee-box {
-            background: #fff8e1;
-            border-left: 4px solid #ff9800;
-            padding: 14px;
-            border-radius: 8px;
-            margin: 14px 0;
+        .hero {
+            background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 60%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 28px 18px 42px;
+            border-bottom: 4px solid var(--gold);
+        }
+        .hero-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .pill-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: #fde68a;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+        .hero h1 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        .hero p {
             font-size: 14px;
+            color: #dbeafe;
         }
-        .qr-area {
-            background: #f9fbe7;
-            border: 1px dashed #8bc34a;
+        .home-btn {
+            background: #ffffff;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+        .home-btn:hover {
+            background: #f1f5f9;
+        }
+        .page-wrap {
+            max-width: 1060px;
+            margin: -22px auto 40px;
+            padding: 0 16px;
+        }
+        .kpi-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        .kpi-card {
+            background: var(--surface);
+            border-radius: 10px;
+            padding: 15px 18px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+            border-top: 3px solid var(--teal);
+        }
+        .kpi-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--muted);
+            letter-spacing: 0.4px;
+        }
+        .kpi-num {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--navy);
+            margin: 3px 0;
+        }
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .stepper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .step-chip {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .step-chip.active {
+            border-color: var(--navy);
+            background: #f8fafc;
+            color: var(--navy);
+            box-shadow: 0 4px 12px rgba(10, 31, 68, 0.08);
+        }
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .card-box {
+            background: var(--surface);
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+        .card-head {
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 15px 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .card-head h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy);
+        }
+        .badge-step {
+            background: var(--navy);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .card-body {
+            padding: 22px;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text);
+            background: #ffffff;
+        }
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            outline: none;
+            border-color: var(--navy-mid);
+            box-shadow: 0 0 0 3px rgba(19, 49, 92, 0.12);
+        }
+        .help-txt {
+            font-size: 12px;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+        .kyc-box {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
             border-radius: 10px;
             padding: 16px;
-            margin: 14px 0;
+            margin-bottom: 16px;
+        }
+        .kyc-box h3 {
+            font-size: 15px;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+        .photo-zone {
+            border: 2px dashed #94a3b8;
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px;
             text-align: center;
+            margin-top: 8px;
         }
-        .qr-area img {
+        .photo-preview {
             max-width: 220px;
-            width: 100%;
+            max-height: 220px;
+            width: auto;
             height: auto;
-            border-radius: 8px;
-            margin: 10px auto;
-            display: block;
-            border: 1px solid #ddd;
+            margin: 12px auto 0;
+            display: none;
+            border-radius: 10px;
+            border: 2px solid var(--navy);
+            object-fit: cover;
         }
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 15px;
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 10px;
         }
-        .form-group {
-            margin-bottom: 14px;
-        }
-        .form-group label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 5px;
-            font-size: 14px;
-        }
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-        }
-        .btn-submit {
-            background: #25D366;
-            color: #fff;
+        .btn-sec {
+            background: #e2e8f0;
+            color: #0f172a;
             border: none;
-            width: 100%;
-            padding: 13px;
-            font-size: 16px;
-            font-weight: bold;
+            padding: 11px 18px;
+            font-size: 14px;
+            font-weight: 700;
             border-radius: 8px;
             cursor: pointer;
         }
-        .btn-submit:hover {
-            background: #1ebe57;
+        .btn-pri {
+            background: var(--navy);
+            color: #ffffff;
+            border: none;
+            padding: 12px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
         }
-        .note {
-            background: #fff3e0;
-            border-left: 4px solid #ff9800;
-            padding: 12px;
+        .btn-pri:hover {
+            background: var(--navy-mid);
+        }
+        .btn-go {
+            width: 100%;
+            background: linear-gradient(90deg, var(--teal-dark), var(--teal));
+            color: #ffffff;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 800;
+            border-radius: 9px;
+            cursor: pointer;
+            box-shadow: 0 8px 18px rgba(15, 118, 110, 0.25);
+        }
+        .btn-go:hover {
+            filter: brightness(1.06);
+        }
+        .fee-card {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            border-left: 5px solid var(--ok);
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 16px;
+        }
+        .fee-card h3 {
+            font-size: 15px;
+            color: var(--ok);
+            margin-bottom: 5px;
+        }
+        .qr-panel {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
+        .qr-panel img {
+            max-width: 210px;
+            width: 100%;
+            height: auto;
+            margin: 10px auto;
+            display: block;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+        }
+        .agree-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: var(--gold-soft);
+            border: 1px solid #f59e0b;
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 16px;
             font-size: 13px;
-            color: #444;
-            border-radius: 6px;
-            margin-top: 12px;
+        }
+        .agree-box input {
+            width: 17px;
+            height: 17px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+        .foot-note {
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            padding: 13px 22px;
+            font-size: 12px;
+            color: var(--muted);
         }
         footer {
-            background: #1b5e20;
-            color: white;
+            background: var(--navy);
+            color: #cbd5e1;
             text-align: center;
-            padding: 18px 15px;
-            font-size: 14px;
-            margin-top: 30px;
+            padding: 20px 16px;
+            font-size: 13px;
+        }
+        footer strong {
+            color: #ffffff;
         }
     </style>
 </head>
 <body>
 
-    <div class="top-bar">
-        📞 कॉल / WhatsApp: +91 9258396291 | 🕒 समय: सुबह 9:00 से शाम 8:00 बजे तक
+    <div class="topbar">
+        <span>केंद्र: <strong>सौरभ पांडे जन सेवा केंद्र</strong> (ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा)</span>
+        <span>सहायता / WhatsApp: <strong>+91 9258396291</strong></span>
     </div>
 
-    <header>
-        <h1>लोन आवेदन पोर्टल — पर्सनल एवं अन्य लोन</h1>
-        <p>सौरभ पांडे जन सेवा केंद्र • ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
-        <a href="index.html" class="back-link">⬅ मुख्य पेज पर वापस जाएं</a>
+    <header class="hero">
+        <div class="hero-inner">
+            <div>
+                <div class="pill-tag">PERSONAL LOAN DESK &bull; ₹100 TO ₹20,00,000</div>
+                <h1>पर्सनल लोन आवेदन पोर्टल (Personal Loan)</h1>
+                <p>सौरभ पांडे जन सेवा केंद्र • ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
+            </div>
+            <a href="index.html" class="home-btn">← मुख्य पेज पर वापस जाएं</a>
+        </div>
     </header>
 
-    <div class="container">
+    <main class="page-wrap">
 
-        <div class="highlight-strip">
-            <div class="h-box">
-                <h3>₹5,000 – ₹1,00,000</h3>
-                <p>उपलब्ध लोन रेंज</p>
+        <div class="kpi-row">
+            <div class="kpi-card">
+                <div class="kpi-title">Loan Product</div>
+                <div class="kpi-num">Personal Loan</div>
+                <div class="kpi-sub">केवल पर्सनल लोन आवेदन के लिए</div>
             </div>
-            <div class="h-box">
-                <h3>7.00% – 7.20%</h3>
-                <p>वार्षिक ब्याज दर (नियमानुसार)</p>
+            <div class="kpi-card">
+                <div class="kpi-title">Loan Amount Range</div>
+                <div class="kpi-num">₹100 – ₹20,00,000</div>
+                <div class="kpi-sub">आवश्यकतानुसार कोई भी राशि लिखें</div>
             </div>
-            <div class="h-box">
-                <h3>₹199</h3>
-                <p>आवेदन / प्रोसेसिंग शुल्क</p>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>1. लोन स्लैब एवं ₹199 आवेदन शुल्क विवरण</h2>
-            <p>आवश्यकता के अनुसार आप नीचे दिए गए स्लैब में से राशि चुन सकते हैं:</p>
-            <div class="slab-list">
-                <span class="slab-pill">₹5,000</span>
-                <span class="slab-pill">₹10,000</span>
-                <span class="slab-pill">₹20,000</span>
-                <span class="slab-pill">₹30,000</span>
-                <span class="slab-pill">₹50,000</span>
-                <span class="slab-pill">₹75,000</span>
-                <span class="slab-pill">₹1,00,000</span>
-            </div>
-
-            <div class="fee-box">
-                <strong>भुगतान निर्देश:</strong> आवेदन प्रक्रिया शुरू करने के लिए <strong>₹199</strong> का शुल्क PhonePe / किसी भी UPI ऐप से भुगतान करें। भुगतान के बाद मिलने वाला <strong>12 अंकों का UTR / Transaction नंबर</strong> नीचे फॉर्म में भरें।
-            </div>
-
-            <div class="qr-area">
-                <strong>PhonePe / UPI QR कोड द्वारा ₹199 भुगतान करें</strong>
-                <p style="font-size:13px; color:#555; margin-top:4px;">(यदि QR इमेज रिपॉजिटरी में <code>qr.png</code> नाम से अपलोड है तो नीचे दिखेगी)</p>
-                <img src="qr.png" alt="PhonePe Payment QR Code" onerror="this.style.display='none';">
-                <p style="font-size:13px; color:#333;">संपर्क / सहायता: <strong>+91 9258396291</strong></p>
+            <div class="kpi-card">
+                <div class="kpi-title">Processing &amp; Verification Fee</div>
+                <div class="kpi-num">₹199</div>
+                <div class="kpi-sub">फ़ाइल एवं KYC प्रोसेसिंग शुल्क</div>
             </div>
         </div>
 
-        <div class="card">
-            <h2>2. लोन आवेदन फॉर्म भरें</h2>
-            <form onsubmit="submitLoanForm(event)">
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>आवेदक का पूरा नाम *</label>
-                        <input type="text" id="applicantName" placeholder="पूरा नाम लिखें" required>
-                    </div>
-                    <div class="form-group">
-                        <label>मोबाइल नंबर (WhatsApp) *</label>
-                        <input type="tel" id="applicantPhone" placeholder="10 अंकों का मोबाइल नंबर" required>
-                    </div>
-                </div>
-
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>लोन का प्रकार *</label>
-                        <select id="loanType" required>
-                            <option value="पर्सनल लोन (Personal Loan)">पर्सनल लोन (Personal Loan)</option>
-                            <option value="बिजनेस / मुद्रा लोन">बिजनेस / मुद्रा लोन</option>
-                            <option value="होम लोन">होम लोन</option>
-                            <option value="कृषि एवं वाहन लोन">कृषि एवं वाहन लोन</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>आवश्यक लोन राशि *</label>
-                        <select id="loanAmount" required>
-                            <option value="₹5,000">₹5,000</option>
-                            <option value="₹10,000">₹10,000</option>
-                            <option value="₹20,000">₹20,000</option>
-                            <option value="₹30,000">₹30,000</option>
-                            <option value="₹50,000">₹50,000</option>
-                            <option value="₹75,000">₹75,000</option>
-                            <option value="₹1,00,000">₹1,00,000</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label>₹199 भुगतान का UTR / Transaction ID *</label>
-                        <input type="text" id="utrNumber" placeholder="UTR / Ref नंबर लिखें" required>
-                    </div>
-                    <div class="form-group">
-                        <label>पूरा पता (गाँव / पोस्ट / जिला) *</label>
-                        <input type="text" id="applicantAddress" placeholder="अपना पूरा पता लिखें" required>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>अतिरिक्त जानकारी (आय / कार्य का विवरण)</label>
-                    <textarea id="loanNotes" rows="3" placeholder="अपना कार्य या कोई अतिरिक्त जानकारी लिखें..."></textarea>
-                </div>
-
-                <button type="submit" class="btn-submit">
-                    📲 UTR सहित आवेदन WhatsApp पर भेजें
-                </button>
-            </form>
-
-            <div class="note">
-                <strong>नोट:</strong> लोन स्वीकृति, ब्याज दर और पात्रता संबंधित बैंक/फाइनेंस नियमों, दस्तावेज़ सत्यापन और CIBIL/क्रेडिट जांच पर निर्भर करती है।
-            </div>
+        <div class="stepper">
+            <div class="step-chip active"><span class="step-num">1</span> लोन राशि व अवधि</div>
+            <div class="step-chip active"><span class="step-num">2</span> बायोडाटा, पता व आय</div>
+            <div class="step-chip active"><span class="step-num">3</span> DigiLocker KYC व फ़ोटो</div>
+            <div class="step-chip active"><span class="step-num">4</span> ₹199 शुल्क व सबमिट</div>
         </div>
 
-    </div>
+        <form id="personalLoanForm" onsubmit="submitPersonalLoan(event)">
 
+            <!-- STEP 1: PERSONAL LOAN AMOUNT & TENURE -->
+            <section class="card-box">
+                <div class="card-head">
+                    <h2>चरण 1: पर्सनल लोन राशि एवं अवधि विवरण (Loan Requirement)</h2>
+                    <span class="badge-step">STEP 1 OF 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>लोन का प्रकार (Fixed)</label>
+                            <input type="text" id="loanTypeFixed" value="पर्सनल लोन (Personal Loan)" readonly style="background:#f1f5f9; font-weight:700;">
+                            <div class="help-txt">यह पोर्टल केवल पर्सनल लोन के लिए है।</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>आवश्यक लोन राशि (₹100 से ₹20,00,000 तक लिखें) *</label>
+                            <input type="number" id="customLoanAmount" min="100" max="2000000" step="1" value="5000" placeholder="अपनी आवश्यकता अनुसार राशि लिखें (उदा. 500, 5000, 50000)" required>
+                            <div class="help-txt">आप ₹100 या ₹500 या ₹20,00,000 तक कोई भी राशि सीधे टाइप कर सकते हैं।</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>त्वरित राशि चुनें (वैकल्पिक शॉर्टकट)</label>
+                            <select id="quickAmountSelect" onchange="syncQuickAmount()">
+                                <option value="">-- स्वयं राशि लिखने के लिए खाली रहने दें --</option>
+                                <option value="100">₹100</option>
+                                <option value="500">₹500</option>
+                                <option value="1000">₹1,000</option>
+                                <option value="5000" selected>₹5,000</option>
+                                <option value="10000">₹10,000</option>
+                                <option value="25000">₹25,000</option>
+                                <option value="50000">₹50,000</option>
+                                <option value="100000">₹1,00,000</option>
+                                <option value="500000">₹5,00,000</option>
+                                <option value="1000000">₹10,00,000</option>
+                                <option value="2000000">₹20,00,000</option>
+                            </select>
+                            <div class="help-txt">चुनने पर बाएं बॉक्स में राशि अपने आप भर जाएगी।</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>अनुमानित अवधि (Tenure) *</label>
+                            <select id="loanTenure" required>
+                                <option value="3 महीने">3 महीने</option>
+                                <option value="6 महीने">6 महीने</option>
+                                <option value="12 महीने" selected>12 महीने</option>
+                                <option value="18 महीने">18 महीने</option>
+                                <option value="24 महीने">24 महीने</option>
+                                <option value="36 महीने">36 महीने</option>
+                                <option value="48 महीने">48 महीने</option>
+                                <option value="60 महीने">60 महीने</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>अनुमानित ब्याज दर (राशि/पात्रता अनुसार)</label>
+                            <select id="interestSlab">
+                                <option value="राशि व पात्रता अनुसार निर्धारित (7.00% – 14.50% p.a. अनुमानित)">राशि व पात्रता अनुसार निर्धारित (7.00% – 14.50% p.a. अनुमानित)</option>
+                                <option value="न्यूनतम स्लैब (7.00% – 7.20% p.a. नियमानुसार)">न्यूनतम स्लैब (7.00% – 7.20% p.a. नियमानुसार)</option>
+                                <option value="स्टैंडर्ड पर्सनल स्लैब (नियमानुसार)">स्टैंडर्ड पर्सनल स्लैब (नियमानुसार)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>लोन लेने का उद्देश्य *</label>
+                            <input type="text" id="loanPurpose" placeholder="उदा. व्यक्तिगत खर्च, चिकित्सा, व्यापार या घरेलू कार्य" required>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2: FULL BIODATA, ADDRESS, OCCUPATION & INCOME -->
+            <section class="card-box">
+                <div class="card-head">
+                    <h2>चरण 2: आवेदक का पूरा बायोडाटा, पता एवं आय विवरण (Applicant Profile)</h2>
+                    <span class="badge-step">STEP 2 OF 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>आवेदक का पूरा नाम (दस्तावेज़ अनुसार) *</label>
+                            <input type="text" id="appName" placeholder="पूरा नाम लिखें" required>
+                        </div>
+                        <div class="input-group">
+                            <label>पिता / पति का पूरा नाम *</label>
+                            <input type="text" id="appParentName" placeholder="पिता या पति का नाम लिखें" required>
+                        </div>
+                        <div class="input-group">
+                            <label>जन्म तिथि / आयु *</label>
+                            <input type="text" id="appDobAge" placeholder="उदा. 09/02/1997 (29 वर्ष)" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>मोबाइल नंबर (WhatsApp / OTP सक्रिय) *</label>
+                            <input type="tel" id="appPhone" placeholder="10 अंकों का मोबाइल नंबर" required>
+                        </div>
+                        <div class="input-group">
+                            <label>ईमेल आईडी (वैकल्पिक)</label>
+                            <input type="email" id="appEmail" placeholder="example@mail.com">
+                        </div>
+                        <div class="input-group">
+                            <label>वैवाहिक स्थिति एवं आश्रित सदस्य</label>
+                            <input type="text" id="appMaritalDep" placeholder="उदा. विवाहित, 2 आश्रित">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>वर्तमान पता (ग्राम / मोहल्ला, पोस्ट, तहसील, जिला, पिनकोड) *</label>
+                            <textarea id="currentAddress" rows="2" placeholder="वर्तमान रहने का पूरा पता लिखें" required></textarea>
+                        </div>
+                        <div class="input-group">
+                            <label>स्थायी पता (यदि अलग हो तो लिखें)</label>
+                            <textarea id="permanentAddress" rows="2" placeholder="स्थायी पता (यदि वर्तमान जैसा ही हो तो 'समान' लिखें)"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>रोज़गार / पेशा *</label>
+                            <select id="appOccupation" required>
+                                <option value="स्व-रोज़गार / दुकान / व्यापार">स्व-रोज़गार / दुकान / व्यापार</option>
+                                <option value="सरकारी / प्राइवेट नौकरी (Salaried)">सरकारी / प्राइवेट नौकरी (Salaried)</option>
+                                <option value="कृषि कार्य">कृषि कार्य</option>
+                                <option value="अन्य कार्य">अन्य कार्य</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>कंपनी / दुकान / कार्यस्थल का नाम व पता *</label>
+                            <input type="text" id="workplaceInfo" placeholder="संस्थान/दुकान का नाम व स्थान" required>
+                        </div>
+                        <div class="input-group">
+                            <label>अनुमानित मासिक आय (₹) *</label>
+                            <input type="text" id="monthlyIncomeVal" placeholder="उदा. ₹25,000 / माह" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label>बैंक का नाम एवं खाता प्रकार (Disbursement Bank) *</label>
+                            <input type="text" id="bankDetails" placeholder="उदा. SBI / HDFC / अन्य बैंक व शाखा" required>
+                        </div>
+                        <div class="input-group">
+                            <label>मौजूदा लोन / EMI (यदि कोई हो)</label>
+                            <input type="text" id="existingEmi" placeholder="यदि कोई EMI चल रही हो तो लिखें, अन्यथा 'कोई नहीं'">
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- STEP 3: DIGILOCKER / KYC & LIVE PHOTO CAPTURE -->
+            <section class="card-box">
+                <div class="card-head">
+                    <h2>चरण 3: DigiLocker / KYC विवरण एवं लाइव फ़ोटो सत्यापन (KYC &amp; Live Photo)</h2>
+                    <span class="badge-step">STEP 3 OF 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="kyc-box">
+                        <h3>DigiLocker / आधार व PAN सत्यापन विवरण</h3>
+                        <p style="font-size:13px; color:#334155;">प्रोफ़ेशनल लोन वेरिफ़िकेशन के लिए आवेदक की PAN व आधार पहचान जानकारी और लाइव फ़ोटो दर्ज करना अनिवार्य है। (ब्राउज़र-आधारित स्टैटिक पोर्टल में लाइव सरकारी DigiLocker API सत्र के बजाय आवेदक का KYC विवरण व लाइव फ़ोटो कैप्चर/अपलोड फ़्लो दिया गया है।)</p>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label>PAN कार्ड नंबर *</label>
+                            <input type="text" id="panCardNo" placeholder="उदा. ABCDE1234F" required>
+                        </div>
+                        <div class="input-group">
+                            <label>आधार कार्ड के अंतिम 4 अंक *</label>
+                            <input type="text" id="aadhaarLastFour" maxlength="4" placeholder="अंतिम 4 अंक" required>
+                        </div>
+                        <div class="input-group">
+                            <label>DigiLocker / e-KYC स्थिति *</label>
+                            <select id="digilockerMode" required>
+                                <option value="DigiLocker दस्तावेज़ उपलब्ध / तैयार">DigiLocker दस्तावेज़ उपलब्ध / तैयार</option>
+                                <option value="आधार व PAN मूल प्रति उपलब्ध">आधार व PAN मूल प्रति उपलब्ध</option>
+                                <option value="जन सेवा केंद्र पर भौतिक KYC होगा">जन सेवा केंद्र पर भौतिक KYC होगा</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>आवेदक की लाइव फ़ोटो (कैमरे से खींचें या अपलोड करें) *</label>
+                        <div class="photo-zone">
+                            <p style="font-size:13px; font-weight:700; color:#0f172a;">स्पष्ट चेहरे के साथ लाइव फ़ोटो लें / चुनें</p>
+                            <p class="help-txt">मोबाइल या लैपटॉप कैमरे से सीधी फ़ोटो (Selfie/Photo) चुनें ताकि आवेदक की पहचान दर्ज हो सके।</p>
+                            <input type="file" id="livePhotoInput" accept="image/*" capture="user" onchange="previewLivePhoto(event)" required style="margin-top:10px;">
+                            <img id="livePhotoPreview" class="photo-preview" alt="Applicant Live Photo Preview">
+                            <div id="photoStatusText" class="help-txt" style="font-weight:700; color:#0f766e;"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4: ₹199 PROCESSING FEE & DECLARATION -->
+            <section class="card-box">
+                <div class="card-head">
+                    <h2>चरण 4: ₹199 आवेदन प्रोसेसिंग शुल्क, सहमति एवं सबमिशन</h2>
+                    <span class="badge-step">STEP 4 OF 4</span>
+                </div>
+                <div class="card-body">
+                    <div class="fee-card">
+                        <h3>आवेदन प्रोसेसिंग / वेरिफ़िकेशन शुल्क: ₹199</h3>
+                        <p>पर्सनल लोन आवेदन फ़ाइल पंजीकरण, प्राथमिक विवरण समीक्षा और KYC प्रोसेसिंग के लिए <strong>₹199</strong> का शुल्क लागू है। भुगतान QR/UPI के माध्यम से किया जा सकता है; UTR नंबर अलग से टाइप करने की आवश्यकता नहीं है—भुगतान होने पर रिकॉर्ड के अनुसार सत्यापन किया जाएगा।</p>
+                    </div>
+
+                    <div class="qr-panel">
+                        <div style="font-weight:800; color:#0a1f44; font-size:14px;">₹199 शुल्क भुगतान के लिए UPI / QR कोड</div>
+                        <p class="help-txt">(यदि रिपॉजिटरी में <code>qr.png</code> फ़ाइल मौजूद है तो QR यहाँ दिखेगा)</p>
+                        <img src="qr.png" alt="Payment QR Code" onerror="this.style.display='none';">
+                        <div style="font-size:13px; color:#334155; margin-top:6px;">
+                            केंद्र संपर्क: <strong>+91 9258396291</strong> | पता: <strong>ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा</strong>
+                        </div>
+                    </div>
+
+                    <div class="agree-box">
+                        <input type="checkbox" id="declarationCheck" required>
+                        <label for="declarationCheck">
+                            <strong>घोषणा एवं सहमति:</strong> मैं प्रमाणित करता/करती हूँ कि मेरे द्वारा दिया गया बायोडाटा, पता, आय, KYC विवरण और लाइव फ़ोटो सही है। मैं समझता/समझती हूँ कि ₹199 फ़ाइल/वेरिफ़िकेशन शुल्क एवं लोन स्वीकृति/अंतिम नियम संबंधित बैंक/फाइनेंस नीति, पात्रता और सत्यापन प्रक्रिया के अधीन हैं।
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-go">
+                        पूरा पर्सनल लोन बायोडाटा व आवेदन WhatsApp पर भेजें
+                    </button>
+                </div>
+
+                <div class="foot-note">
+                    <strong>नोट:</strong> सौरभ पांडे जन सेवा केंद्र (ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा) के माध्यम से यह आवेदन विवरण तैयार कर WhatsApp पर भेजा जाता है। अंतिम लोन स्वीकृति, ब्याज दर और शर्तें पात्रता व सत्यापन के अनुसार लागू होंगी।
+                </div>
+            </section>
+
+        </form>
+    </main>
     <footer>
         <p><strong>सौरभ पांडे जन सेवा केंद्र एवं कंप्यूटर एजुकेशन सेंटर</strong></p>
-        <p>पता: ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा | संपर्क: +91 9258396291</p>
+        <p>पता: ग्राम लारामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.) | संपर्क: +91 9258396291</p>
         <p style="margin-top:6px; font-size:12px; opacity:0.85;">© 2026 Saurabh Pandey Jan Seva Kendra. सर्वाधिकार सुरक्षित।</p>
     </footer>
 
     <script>
-        function submitLoanForm(event) {
+        function syncQuickAmount() {
+            var sel = document.getElementById("quickAmountSelect");
+            var inp = document.getElementById("customLoanAmount");
+            if (sel && inp && sel.value !== "") {
+                inp.value = sel.value;
+            }
+        }
+
+        function previewLivePhoto(event) {
+            var input = event.target;
+            var preview = document.getElementById("livePhotoPreview");
+            var statusText = document.getElementById("photoStatusText");
+
+            if (input.files && input.files[0]) {
+                var file = input.files[0];
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = "block";
+                    statusText.textContent = "फ़ोटो चयनित: " + file.name + " (नोट: WhatsApp पर टेक्स्ट संदेश के साथ फ़ोटो फ़ाइल भी अटैच करें)";
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function submitPersonalLoan(event) {
             event.preventDefault();
-            var name = document.getElementById("applicantName").value;
-            var phone = document.getElementById("applicantPhone").value;
-            var type = document.getElementById("loanType").value;
-            var amount = document.getElementById("loanAmount").value;
-            var utr = document.getElementById("utrNumber").value;
-            var address = document.getElementById("applicantAddress").value;
-            var notes = document.getElementById("loanNotes").value;
 
-            var whatsappNumber = "919258396291";
-            var text = "नमस्ते सौरभ पांडे जन सेवा केंद्र (लोन आवेदन),%0A%0A"
-                     + "*नाम:* " + encodeURIComponent(name) + "%0A"
-                     + "*मोबाइल:* " + encodeURIComponent(phone) + "%0A"
-                     + "*लोन प्रकार:* " + encodeURIComponent(type) + "%0A"
-                     + "*राशि:* " + encodeURIComponent(amount) + "%0A"
-                     + "*₹199 शुल्क UTR:* " + encodeURIComponent(utr) + "%0A"
-                     + "*पता:* " + encodeURIComponent(address) + "%0A"
-                     + "*अतिरिक्त विवरण:* " + encodeURIComponent(notes);
+            var amtVal = Number(document.getElementById("customLoanAmount").value);
+            if (!amtVal || amtVal < 100 || amtVal > 2000000) {
+                alert("कृपया लोन राशि ₹100 से ₹20,00,000 के बीच दर्ज करें।");
+                document.getElementById("customLoanAmount").focus();
+                return;
+            }
 
-            window.open("https://wa.me/" + whatsappNumber + "?text=" + text, "_blank");
+            var loanType = document.getElementById("loanTypeFixed").value;
+            var tenure = document.getElementById("loanTenure").value;
+            var rateSlab = document.getElementById("interestSlab").value;
+            var purpose = document.getElementById("loanPurpose").value;
+
+            var name = document.getElementById("appName").value;
+            var parentName = document.getElementById("appParentName").value;
+            var dobAge = document.getElementById("appDobAge").value;
+            var phone = document.getElementById("appPhone").value;
+            var email = document.getElementById("appEmail").value;
+            var maritalDep = document.getElementById("appMaritalDep").value;
+            var currAddr = document.getElementById("currentAddress").value;
+            var permAddr = document.getElementById("permanentAddress").value;
+            var occupation = document.getElementById("appOccupation").value;
+            var workplace = document.getElementById("workplaceInfo").value;
+            var income = document.getElementById("monthlyIncomeVal").value;
+            var bank = document.getElementById("bankDetails").value;
+            var existingEmi = document.getElementById("existingEmi").value;
+
+            var pan = document.getElementById("panCardNo").value;
+            var aadhaar4 = document.getElementById("aadhaarLastFour").value;
+            var kycMode = document.getElementById("digilockerMode").value;
+            var photoFile = document.getElementById("livePhotoInput").files[0];
+            var photoName = photoFile ? photoFile.name : "चयनित";
+
+            var formattedAmt = "₹" + amtVal.toLocaleString("en-IN");
+            var waNumber = "919258396291";
+
+            var msg = "*पर्सनल लोन आवेदन बायोडाटा — सौरभ पांडे जन सेवा केंद्र*%0A"
+                    + "====================================%0A"
+                    + "*लोन प्रकार:* " + encodeURIComponent(loanType) + "%0A"
+                    + "*आवश्यक राशि:* " + encodeURIComponent(formattedAmt) + "%0A"
+                    + "*अवधि:* " + encodeURIComponent(tenure) + "%0A"
+                    + "*ब्याज स्लैब:* " + encodeURIComponent(rateSlab) + "%0A"
+                    + "*उद्देश्य:* " + encodeURIComponent(purpose) + "%0A"
+                    + "====================================%0A"
+                    + "*आवेदक का नाम:* " + encodeURIComponent(name) + "%0A"
+                    + "*पिता/पति का नाम:* " + encodeURIComponent(parentName) + "%0A"
+                    + "*जन्म तिथि / आयु:* " + encodeURIComponent(dobAge) + "%0A"
+                    + "*मोबाइल:* " + encodeURIComponent(phone) + "%0A"
+                    + "*ईमेल:* " + encodeURIComponent(email || "नहीं दिया") + "%0A"
+                    + "*वैवाहिक / आश्रित:* " + encodeURIComponent(maritalDep || "नहीं दिया") + "%0A"
+                    + "*वर्तमान पता:* " + encodeURIComponent(currAddr) + "%0A"
+                    + "*स्थायी पता:* " + encodeURIComponent(permAddr || "समान") + "%0A"
+                    + "*रोज़गार/पेशा:* " + encodeURIComponent(occupation) + "%0A"
+                    + "*कार्यस्थल/दुकान:* " + encodeURIComponent(workplace) + "%0A"
+                    + "*मासिक आय:* " + encodeURIComponent(income) + "%0A"
+                    + "*बैंक विवरण:* " + encodeURIComponent(bank) + "%0A"
+                    + "*मौजूदा EMI:* " + encodeURIComponent(existingEmi || "कोई नहीं") + "%0A"
+                    + "====================================%0A"
+                    + "*PAN:* " + encodeURIComponent(pan) + "%0A"
+                    + "*आधार अंतिम 4 अंक:* " + encodeURIComponent(aadhaar4) + "%0A"
+                    + "*DigiLocker / KYC स्थिति:* " + encodeURIComponent(kycMode) + "%0A"
+                    + "*लाइव फ़ोटो फ़ाइल:* " + encodeURIComponent(photoName) + "%0A"
+                    + "*प्रोसेसिंग शुल्क:* ₹199%0A"
+                    + "*सहमति:* स्वीकृत";
+
+            window.open("https://wa.me/" + waNumber + "?text=" + msg, "_blank");
         }
     </script>
 
