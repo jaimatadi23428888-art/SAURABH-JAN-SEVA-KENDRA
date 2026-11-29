@@ -31,6 +31,21 @@
             font-size: 15px;
             opacity: 0.9;
         }
+        .header-loan-btn {
+            display: inline-block;
+            margin-top: 12px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            padding: 9px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+        .header-loan-btn:hover {
+            background: #1ebe57;
+        }
         .top-bar {
             background: #ff9800;
             color: #000;
@@ -100,7 +115,6 @@
             text-decoration: underline;
             color: #ff6f00;
         }
-        /* Loan Section */
         .loan-section {
             background: #fff;
             border-radius: 12px;
@@ -118,6 +132,20 @@
             font-weight: bold;
             display: inline-block;
             margin-bottom: 10px;
+        }
+        .btn-apply-loan {
+            display: inline-block;
+            margin-top: 14px;
+            background: #2e7d32;
+            color: #fff;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .btn-apply-loan:hover {
+            background: #1b5e20;
         }
         .loan-grid {
             display: grid;
@@ -143,7 +171,6 @@
             font-size: 13px;
             color: #444;
         }
-        /* Booking Form */
         .form-box {
             background: white;
             padding: 25px;
@@ -186,7 +213,6 @@
         .btn-whatsapp:hover {
             background: #1ebe57;
         }
-        /* Floating Call & WhatsApp */
         .floating-btns {
             position: fixed;
             bottom: 20px;
@@ -228,11 +254,11 @@
         <h1>सौरभ पांडे जन सेवा केंद्र</h1>
         <p>ई-डिस्ट्रिक्ट सेवाएं • बैंकिंग पॉइंट • कंप्यूटर एजुकेशन सेंटर • लोन सहायता</p>
         <p style="margin-top:5px; font-size:13px;">📍 पता: ग्राम लड़ांदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
+        <a href="loan.html" class="header-loan-btn">💰 लोन के लिए अप्लाई करें (₹5,000 – ₹1,00,000)</a>
     </header>
 
     <div class="container">
         
-        <!-- Services Section -->
         <div class="center-align">
             <h2 class="section-title">हमारी प्रमुख सेवाएं (क्लिक करके पोर्टल खोलें)</h2>
         </div>
@@ -282,11 +308,11 @@
             </div>
         </div>
 
-        <!-- Loan Section -->
         <div class="loan-section">
             <span class="loan-badge">💰 कम ब्याज दर पर लोन सहायता (7% से 7.20% वार्षिक)</span>
             <h2 style="color:#1b5e20; margin-bottom:10px;">लोन सेवाएं एवं बैंकिंग गाइडलाइन</h2>
             <p>यदि आपको व्यक्तिगत कार्य, व्यापार बढ़ाने या घर के लिए लोन की आवश्यकता है, तो हमारे केंद्र के माध्यम से <strong>7.00% से 7.20% वार्षिक</strong> की न्यूनतम ब्याज दर पर बैंक/फाइनेंस पार्टनर के नियमों के अनुसार लोन सहायता उपलब्ध है।</p>
+            <a href="loan.html" class="btn-apply-loan">📝 लोन के लिए अप्लाई करें</a>
 
             <div class="loan-grid">
                 <div class="loan-box">
@@ -325,7 +351,6 @@
             </div>
         </div>
 
-        <!-- Online Request Form -->
         <div class="center-align">
             <h2 class="section-title">घर बैठे आवेदन / लोन पूछताछ करें</h2>
         </div>
@@ -363,7 +388,6 @@
 
     </div>
 
-    <!-- Floating Buttons -->
     <div class="floating-btns">
         <a href="tel:+919258396291" class="float-btn call-btn">📞 कॉल करें</a>
         <a href="https://wa.me/919258396291?text=नमस्ते%20सौरभ%20जी,%20मुझे%20जन%20सेवा%20केंद्र%20की%20सेवा/लोन%20के%20बारे%20में%20जानकारी%20चाहिए।" target="_blank" class="float-btn wa-btn">💬 WhatsApp</a>
