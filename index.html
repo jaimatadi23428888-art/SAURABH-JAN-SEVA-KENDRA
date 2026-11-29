@@ -75,7 +75,7 @@
         }
         .card h3 {
             color: #0d47a1;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-size: 18px;
         }
         .card ul {
@@ -83,10 +83,22 @@
             font-size: 14px;
             color: #555;
         }
+        .card ul li {
+            margin-bottom: 7px;
+        }
         .card ul li::before {
             content: "✔ ";
             color: #2e7d32;
             font-weight: bold;
+        }
+        .card ul li a {
+            color: #0d47a1;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .card ul li a:hover {
+            text-decoration: underline;
+            color: #ff6f00;
         }
         /* Loan Section */
         .loan-section {
@@ -215,57 +227,57 @@
     <header>
         <h1>सौरभ पांडे जन सेवा केंद्र</h1>
         <p>ई-डिस्ट्रिक्ट सेवाएं • बैंकिंग पॉइंट • कंप्यूटर एजुकेशन सेंटर • लोन सहायता</p>
-        <p style="margin-top:5px; font-size:13px;">📍 पता: ग्राम लरामदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
+        <p style="margin-top:5px; font-size:13px;">📍 पता: ग्राम लड़ांदा, पोस्ट ऑफिस बिचपुरी, आगरा (उ.प्र.)</p>
     </header>
 
     <div class="container">
         
         <!-- Services Section -->
         <div class="center-align">
-            <h2 class="section-title">हमारी प्रमुख सेवाएं</h2>
+            <h2 class="section-title">हमारी प्रमुख सेवाएं (क्लिक करके पोर्टल खोलें)</h2>
         </div>
 
         <div class="services-grid">
             <div class="card">
                 <h3>📄 प्रमाण पत्र (e-District)</h3>
                 <ul>
-                    <li>आय प्रमाण पत्र (Income Certificate)</li>
-                    <li>जाति प्रमाण पत्र (Caste Certificate)</li>
-                    <li>निवास प्रमाण पत्र (Domicile Certificate)</li>
-                    <li>जन्म एवं मृत्यु प्रमाण पत्र</li>
-                    <li>खतौनी नकल एवं किसान रजिस्ट्री KYC</li>
+                    <li><a href="https://edistrict.up.gov.in/" target="_blank" rel="noopener noreferrer">आय प्रमाण पत्र (e-District)</a></li>
+                    <li><a href="https://edistrict.up.gov.in/" target="_blank" rel="noopener noreferrer">जाति प्रमाण पत्र (e-District)</a></li>
+                    <li><a href="https://edistrict.up.gov.in/" target="_blank" rel="noopener noreferrer">निवास प्रमाण पत्र (e-District)</a></li>
+                    <li><a href="https://dc.crsorgi.gov.in/" target="_blank" rel="noopener noreferrer">जन्म एवं मृत्यु प्रमाण पत्र (CRS)</a></li>
+                    <li><a href="https://upbhulekh.gov.in/" target="_blank" rel="noopener noreferrer">खतौनी नकल (UP Bhulekh)</a></li>
                 </ul>
             </div>
 
             <div class="card">
                 <h3>🪪 पहचान एवं सरकारी कार्ड</h3>
                 <ul>
-                    <li>नया पैन कार्ड एवं सुधार (PAN Card)</li>
-                    <li>वोटर आईडी कार्ड (Voter ID)</li>
-                    <li>ड्राइविंग लाइसेंस (Driving Licence)</li>
-                    <li>राशन कार्ड आवेदन एवं संशोधन</li>
-                    <li>आयुष्मान भारत कार्ड व ई-श्रम कार्ड</li>
+                    <li><a href="https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html" target="_blank" rel="noopener noreferrer">नया पैन कार्ड एवं सुधार</a></li>
+                    <li><a href="https://voters.eci.gov.in/" target="_blank" rel="noopener noreferrer">वोटर आईडी कार्ड (ECI Portal)</a></li>
+                    <li><a href="https://parivahan.gov.in/" target="_blank" rel="noopener noreferrer">ड्राइविंग लाइसेंस (Parivahan)</a></li>
+                    <li><a href="https://fcs.up.gov.in/" target="_blank" rel="noopener noreferrer">राशन कार्ड (UP FCS)</a></li>
+                    <li><a href="https://eshram.gov.in/" target="_blank" rel="noopener noreferrer">ई-श्रम कार्ड पोर्टल</a></li>
                 </ul>
             </div>
 
             <div class="card">
-                <h3>🏦 बैंकिंग एवं ऑनलाइन सेवाएं</h3>
+                <h3>🏦 AEPS व बिल / टिकट पोर्टल</h3>
                 <ul>
-                    <li>आधार से पैसे निकालना व जमा करना (AEPS)</li>
-                    <li>मनी ट्रांसफर एवं मिनी स्टेटमेंट</li>
-                    <li>बिजली बिल, मोबाइल व DTH रिचार्ज</li>
-                    <li>रेलवे / बस टिकट एवं ऑनलाइन फॉर्म</li>
-                    <li>फोटो कॉपी, लेमिनेशन एवं पासपोर्ट फोटो</li>
+                    <li><a href="https://digitalseva.csc.gov.in/" target="_blank" rel="noopener noreferrer">आधार से निकासी — DigiPay (CSC)</a></li>
+                    <li><a href="https://www.uppclonline.com/" target="_blank" rel="noopener noreferrer">बिजली बिल भुगतान (UPPCL)</a></li>
+                    <li><a href="https://www.irctc.co.in/" target="_blank" rel="noopener noreferrer">रेलवे टिकट पोर्टल (IRCTC)</a></li>
+                    <li>फोटो कॉपी एवं लेमिनेशन (सेंटर पर)</li>
+                    <li>पासपोर्ट साइज फोटो (सेंटर पर)</li>
                 </ul>
             </div>
 
             <div class="card">
-                <h3>💻 कंप्यूटर एजुकेशन सेंटर</h3>
+                <h3>💻 कंप्यूटर एजुकेशन व डिजिटल पोर्टल</h3>
                 <ul>
-                    <li>बेसिक कंप्यूटर कोर्स (CCC / DCA)</li>
+                    <li><a href="https://pmgdisha.in/" target="_blank" rel="noopener noreferrer">डिजिटल साक्षरता पोर्टल (PMGDISHA)</a></li>
+                    <li><a href="https://student.nielit.gov.in/" target="_blank" rel="noopener noreferrer">CCC / कंप्यूटर कोर्स पोर्टल (NIELIT)</a></li>
                     <li>हिंदी और अंग्रेजी टाइपिंग प्रशिक्षण</li>
-                    <li>ऑनलाइन पोर्टल एवं डिजिटल साक्षरता</li>
-                    <li>छात्रों के लिए प्रैक्टिकल लैब सुविधा</li>
+                    <li>ऑनलाइन पोर्टल सहायता</li>
                 </ul>
             </div>
         </div>
@@ -359,7 +371,7 @@
 
     <footer>
         <p><strong>सौरभ पांडे जन सेवा केंद्र एवं कंप्यूटर एजुकेशन सेंटर</strong></p>
-        <p>पता: ग्राम लरामदा, पोस्ट ऑफिस बिचपुरी, आगरा | संपर्क: +91 9258396291</p>
+        <p>पता: ग्राम लड़ांदा, पोस्ट ऑफिस बिचपुरी, आगरा | संपर्क: +91 9258396291</p>
         <p style="margin-top:8px; font-size:12px; opacity:0.8;">© 2026 Saurabh Pandey Jan Seva Kendra. सर्वाधिकार सुरक्षित।</p>
     </footer>
 
